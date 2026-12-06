@@ -1,0 +1,45 @@
+/**
+ * products.controllers.js
+ * La capa controladora es la que se dedia a recibir, procesar las solicitudes a los diferentes endpoint y se encarga
+ * de interactuar con los servicios y/o modelos para luego retornar una respuesta al cliente.
+ */
+
+const productos = [
+    {
+        id: 1,
+        name: 'producto 1',
+        price: 2500
+    },{
+        id: 2,
+        name: 'producto 2',
+        price: 3500
+    }
+]
+
+export const getAllProducts = async (req,res) => {
+    // Retorna todos los productos
+    res.status(200).json(productos)
+}
+
+export const getProductsById = async (req,res) => {
+    const xid = req.params.id
+    const resultado = productos.find(item=>item.id == xid)
+    if (resultado) {
+        res.status(200).json(resultado)
+    } else {
+        res.status(404).json({message: `El ID ${xid} es inexistente`})
+    }
+}
+
+export const createProduct = async (req,res) => {
+    // genera un nuevo producto
+    const {name, price } = req.body
+    const nuevoProducto = {
+        id: productos.length+1,
+        name,
+        price
+    }
+    productos.push(nuevoProducto)
+    res.status(201).json(nuevoProducto)
+}
+
