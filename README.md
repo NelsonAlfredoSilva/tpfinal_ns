@@ -53,12 +53,12 @@ GET /api/products?sku=PROD001
 
 **Método:** POST
 
-**Ruta:** `/api/products`
+**Ruta:** `/api/products/create`
 
 Permite registrar un nuevo producto en la base de datos.
 
 ```http
-POST /api/products
+POST /api/products/create
 ```
 
 Ejemplo de Body (JSON):
@@ -81,10 +81,10 @@ Esta operación requiere autorización mediante JWT.
 
 **Ruta:** `/api/products`
 
-Permite eliminar un producto utilizando su SKU como parámetro de consulta.
+Permite eliminar un producto utilizando su ID como parámetro de consulta.
 
 ```http
-DELETE /api/products?sku=PROD001
+DELETE /api/products/123456
 ```
 
 Esta operación requiere autorización mediante JWT.
@@ -113,8 +113,8 @@ Authorization: Bearer <token>
 
 | Método | Ruta | Operación |
 |---|---|---|
-| POST | `/api/products` | Alta de productos |
-| DELETE | `/api/products?sku=PROD001` | Baja de productos |
+| POST | `/api/products/create` | Alta de productos |
+| DELETE | `/api/products` | Baja de productos |
 
 La consulta de productos mediante GET no requiere autorización.
 
@@ -173,7 +173,7 @@ Para las operaciones protegidas (POST y DELETE), será necesario obtener previam
 
 ## Autor
 
-Desarrollado por [Tu nombre].
+Desarrollado por Nelson A. Silva
 
 ## Propósito del proyecto
 

@@ -54,12 +54,32 @@ export const getProductBySku = async (idSku) => {
     }
 }
 // Guardado de datos en una coleccion
-export const saveProduct = async (product) => {
-    await addDoc(productsCollection,product)
+export const modelCreateProduct = async (productAdd) => {
+    try {
+        const docRef = await addDoc(productsCollection,productAdd)
+        return {id: docRef.id, ...productAdd}
+    } catch (error) {
+        console.log("Error al crear un nuevo registro", error)
+        throw error
+    }
 }
 
 // Eliminar un registro
-export const deleteProduct = async (id) => {
-    await deleteDoc(doc(productsCollection,id))
+export const modelDeleteProduct = async (id) => {
+    try {
+        const referencia = doc(db,"products",id)
+        const docSnap = await getDoc(referencia)
+        if(docSnap.exists()){
+            const docRef = doc(productsCollection,id)
+            await deleteDoc(docRef)
+            return {
+                message: `Producto ID: ${id} Eliminado satisfactoriamente`
+            }
+        } else {
+            return {message: `El id ${id} es inexistente`}
+        }
+    } catch (error) {
+        console.log("Error al eliminar ", error)
+        throw error
+    }
 }
-

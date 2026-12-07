@@ -13,7 +13,9 @@ app.use("/auth",authRouter) //Ruta de proteccion
 app.use('/api', productsRouter) // ruta de productos
 
 app.use((req,res,next) => {
-    res.status(404).send('Recurso inexistente')
+    res.status(404).send({
+        message: "Recurso inexistente"
+    })
     next()   
 })
 

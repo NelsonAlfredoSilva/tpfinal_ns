@@ -3,7 +3,7 @@
  * 
  */
 
-import { getProductBySku, modelGetAllProducts, modelGetProductById } from "../models/products.model.js"
+import { getProductBySku, modelGetAllProducts, modelGetProductById, modelCreateProduct, modelDeleteProduct } from "../models/products.model.js"
 
 export const serviceGetAllProducts = async (consulta) => {
     if(consulta) {
@@ -23,12 +23,12 @@ export const serviceGetproductById = async (id) => {
     return producto
 }
 
-export const serviceCreateProduct = (productData) => {
-    const nuevoProducto = {
-        id: productos.length+1,
-        name: productData.name,
-        price: productData.price
-    }
-    productos.push(nuevoProducto)
-    return nuevoProducto 
+export const serviceCreateProduct = async (productData) => {
+    const nuevo = await modelCreateProduct(productData)
+    return nuevo
+}
+
+export const serviceDeleteProduct = async (id) => {
+    const resultado =await modelDeleteProduct(id)
+    return resultado
 }

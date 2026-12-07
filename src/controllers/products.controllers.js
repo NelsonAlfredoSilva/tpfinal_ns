@@ -3,7 +3,7 @@
  * las respuestas
  */
 
-import { serviceGetAllProducts, serviceGetproductById, serviceCreateProduct } from "../services/products.service.js";
+import { serviceGetAllProducts, serviceGetproductById, serviceCreateProduct, serviceDeleteProduct } from "../services/products.service.js";
 
 export const getAllProducts = async (req,res) => {
     // Verifico si se pasa como query params un filtro de (En mi caso) SKU para reemplazar la busqueda por ID
@@ -50,7 +50,42 @@ export const getProductById = async (req,res) => {
 }
 
 export const createProduct = async (req,res) => {
-    const {name, price} = req.body
-    const nuevoProducto = serviceCreateProduct({name,price})
-    res.status(201).json(nuevoProducto)
+    const product = req.body
+    if(product) {
+        try {
+            const resultado = await serviceCreateProduct(product)
+            res.status(200).send(resultado)
+            /*res.status(200).send({
+                message: "Producto creado correctamente"
+            })*/
+        } catch (error) {
+            res.status(500).send({
+                message: "Error interno",
+                satus: error
+            })
+        }
+
+    } else {
+        res.status(400).send({
+            message: "Es necesesario enviar información del producto"
+        })
+    }
+}
+
+export const deleteProduct = async (req,res) => {
+    const xid = req.params.id
+    if (xid) {
+        const eliminado = await serviceDeleteProduct(xid)
+        if(eliminado){
+            res.status(200).send(eliminado)
+        } else {
+            res.status(404).send({
+                message: "EL producto solicitado para eliminar es inexistente"
+            })
+        }
+    } else {
+        res.staus(400).send({
+            message: "El id del producto a eliminar es un dato requerido"
+        })
+    }
 }

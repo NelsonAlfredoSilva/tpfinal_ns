@@ -4,11 +4,12 @@
 
 import express from "express"
 const router = express.Router()
-import { getAllProducts, getProductById, createProduct } from "../controllers/products.controllers.js"
+import { getAllProducts, getProductById, createProduct, deleteProduct } from "../controllers/products.controllers.js"
 import { authentication } from "../middlewares/authentication.js"
 router.get('/products', getAllProducts)
-router.get('/products/:id', authentication, getProductById)
-router.post('/products', createProduct)
+router.get('/products/:id',getProductById)
+router.post('/products/create', authentication, createProduct)
+router.post('/products/:id',authentication, deleteProduct)
 
 /* router.get('/products', async (req,res) => {
     res.status(200).send("Envio todos los productos")    
